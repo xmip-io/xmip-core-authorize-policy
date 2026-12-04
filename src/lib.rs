@@ -119,7 +119,8 @@ mod tests {
     use super::*;
     use authorize::Action;
     use context::{Alignment, AuthenticatedIdentity, Verified};
-    use xcore::{Established, PartyId, mechanism};
+    use xcore::mechanism::stand_in;
+    use xcore::{Established, PartyId};
 
     const DOCUMENT: &str = r#"
         [[statement]]
@@ -147,7 +148,7 @@ mod tests {
         IdentityFacts::evaluate(
             Alignment::None,
             AuthenticatedIdentity::new(
-                mechanism::mutual_tls(),
+                stand_in::mutual_tls(),
                 "CN=party-x.example",
                 Established::Passed,
                 Verified::Proven,
