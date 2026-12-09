@@ -154,7 +154,7 @@ mod tests {
     }
 
     fn statement(text: &str) -> Statement {
-        toml::from_str(text).expect("a statement")
+        toml::from_str(text).expect("the text should be a statement")
     }
 
     #[test]
