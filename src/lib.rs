@@ -160,7 +160,7 @@ mod tests {
     }
 
     fn document() -> Document {
-        Document::load(DOCUMENT).expect("the document loads")
+        Document::load(DOCUMENT).expect("the document should load")
     }
 
     #[test]
@@ -180,7 +180,7 @@ mod tests {
         // the contractor statement after it still refuses.
         let decision = document()
             .decide(&party("contractor"), &Attempt::now(Action::Send, "Billing"))
-            .expect("an opinion");
+            .expect("policy should have an opinion");
 
         assert_eq!(
             decision.to_string(),
@@ -200,7 +200,7 @@ mod tests {
         );
         assert_eq!(
             Document::load("")
-                .expect("an empty document loads")
+                .expect("an empty document should load")
                 .decide(&party("staff"), &Attempt::now(Action::Send, "Billing")),
             None
         );
@@ -210,13 +210,14 @@ mod tests {
     fn an_unknown_key_is_refused_at_load_with_its_name_and_never_ignored() {
         let misspelled =
             Document::load("[[statement]]\nname = \"a\"\neffect = \"deny\"\nacton = \"send\"\n")
-                .expect_err("a key nobody reads");
-        let top_level = Document::load("[[rule]]\nname = \"a\"\n").expect_err("no such table");
+                .expect_err("a key nobody reads should be refused");
+        let top_level = Document::load("[[rule]]\nname = \"a\"\n")
+            .expect_err("a table the document does not define should be refused");
         let in_claim = Document::load(
             "[[statement]]\nname = \"a\"\neffect = \"deny\"\n\
              claim = { name = \"n\", value = \"v\", issuer = \"i\" }\n",
         )
-        .expect_err("a key nobody reads");
+        .expect_err("a key nobody reads should be refused");
 
         assert!(misspelled.message.contains("acton"), "{misspelled}");
         assert!(top_level.message.contains("rule"), "{top_level}");
@@ -225,7 +226,11 @@ mod tests {
 
     #[test]
     fn a_document_that_does_not_say_what_it_means_is_refused_at_load() {
-        let refused = |text: &str| Document::load(text).expect_err("refused").message;
+        let refused = |text: &str| {
+            Document::load(text)
+                .expect_err("the document should be refused")
+                .message
+        };
 
         assert!(
             refused("[[statement]]\nname = \"a\"\neffect = \"allow\"\n").contains("allow"),

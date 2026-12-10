@@ -117,16 +117,15 @@ impl Statement {
 }
 
 /// `authorize::Action` is the capability's and is not a serde type, so the
-/// three words are read here and anything else is refused by name.
+/// word is read by the capability's own words and anything else is refused by
+/// name.
 fn action<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<Action>, D::Error> {
     let word = String::deserialize(deserializer)?;
 
-    match word.as_str() {
-        "receive" => Ok(Some(Action::Receive)),
-        "process" => Ok(Some(Action::Process)),
-        "send" => Ok(Some(Action::Send)),
-        other => Err(serde::de::Error::custom(format!(
-            "unknown action '{other}': an action is receive, process or send"
+    match Action::worded(&word) {
+        Some(action) => Ok(Some(action)),
+        None => Err(serde::de::Error::custom(format!(
+            "unknown action '{word}': an action is receive, process or send"
         ))),
     }
 }
@@ -154,7 +153,7 @@ mod tests {
     }
 
     fn statement(text: &str) -> Statement {
-        toml::from_str(text).expect("a statement")
+        toml::from_str(text).expect("the text should be a statement")
     }
 
     #[test]
