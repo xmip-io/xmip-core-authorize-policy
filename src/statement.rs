@@ -89,10 +89,7 @@ impl Statement {
             .party
             .is_none_or(|party| accountable.party_id == Some(party));
         let claim = self.claim.as_ref().is_none_or(|claim| {
-            identity.held().any(|held| {
-                held.evidence_values(&claim.name)
-                    .any(|value| value == claim.value)
-            })
+            authorize::record::evidence(identity, &claim.name).any(|value| value == claim.value)
         });
 
         mechanism && party && claim
