@@ -1,10 +1,10 @@
 [package]
-name = "xmip-core-authorize-policy"
+name = "xmip-core-identity-policy"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/xmip-io/xmip-core-authorize-policy"
-description = "Authorization by a policy document in the estate's own TOML: statements that permit or deny by who, what and where, deny winning, an unknown key refused at load. A xmip-core-authorize technology."
+repository = "https://github.com/xmip-io/xmip-core-identity-policy"
+description = "Authorization by a policy document in the estate's own TOML: statements that permit or deny by who, what and where, deny winning, an unknown key refused at load. A xmip-core-identity technology."
 publish.workspace = true
 
 [lib]
@@ -14,7 +14,7 @@ path = "src/lib.rs"
 # A Technology depends on its parent Capability, never the reverse
 # (repository-model.md). The facts it judges are context's and the layer it
 # answers for is core's.
-authorize = { workspace = true }
+identity = { workspace = true }
 context = { workspace = true }
 xcore = { workspace = true }
 

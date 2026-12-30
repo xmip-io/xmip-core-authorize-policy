@@ -1,7 +1,7 @@
 //! A statement: one effect, and the who, what and where it applies to.
 
-use authorize::{Action, Attempt};
 use context::IdentityFacts;
+use identity::authorize::{Action, Attempt};
 use serde::{Deserialize, Deserializer};
 use xcore::PartyId;
 
@@ -89,7 +89,8 @@ impl Statement {
             .party
             .is_none_or(|party| accountable.party_id == Some(party));
         let claim = self.claim.as_ref().is_none_or(|claim| {
-            authorize::record::evidence(identity, &claim.name).any(|value| value == claim.value)
+            identity::authorize::record::evidence(identity, &claim.name)
+                .any(|value| value == claim.value)
         });
 
         mechanism && party && claim
@@ -100,20 +101,19 @@ impl Statement {
     }
 
     fn place(&self, attempt: &Attempt) -> bool {
-        let artifact = self
-            .artifact
-            .as_ref()
-            .is_none_or(|pattern| authorize::pattern::matches(pattern, &attempt.artifact));
+        let artifact = self.artifact.as_ref().is_none_or(|pattern| {
+            identity::authorize::pattern::matches(pattern, &attempt.artifact)
+        });
         let location = self.location.as_ref().is_none_or(|pattern| {
             attempt.action != Action::Process
-                && authorize::pattern::matches(pattern, &attempt.artifact)
+                && identity::authorize::pattern::matches(pattern, &attempt.artifact)
         });
 
         artifact && location
     }
 }
 
-/// `authorize::Action` is the capability's and is not a serde type, so the
+/// `identity::authorize::Action` is the capability's and is not a serde type, so the
 /// word is read by the capability's own words and anything else is refused by
 /// name.
 fn action<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<Action>, D::Error> {

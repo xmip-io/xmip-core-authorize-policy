@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-//! The policy authorize technology — a technology of `xmip-core-authorize`.
+//! The policy authorize technology — a technology of `xmip-core-identity`.
 //!
 //! One policy at the transport layer: a declarative policy document in the
 //! estate's own TOML (ADR-0050 section 5). The [`Document`] is a list of
@@ -22,8 +22,8 @@
 
 pub mod statement;
 
-use authorize::{Attempt, AuthorizeError, Authorizer, Decision};
 use context::IdentityFacts;
+use identity::authorize::{Attempt, AuthorizeError, Authorizer, Decision};
 use serde::Deserialize;
 use xcore::Layer;
 
@@ -117,8 +117,8 @@ impl Authorizer for Document {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use authorize::Action;
     use context::{Alignment, AuthenticatedIdentity, Verified};
+    use identity::authorize::Action;
     use xcore::mechanism::stand_in;
     use xcore::{Established, PartyId};
 

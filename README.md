@@ -1,6 +1,6 @@
-# xmip-core-authorize-policy
+# xmip-core-identity-policy
 
-Authorization by a policy document in the estate's own TOML: statements that permit or deny by who, what and where, deny winning, an unknown key refused at load. A technology of [xmip-core-authorize](https://github.com/xmip-io/xmip-core-authorize).
+Authorization by a policy document in the estate's own TOML: statements that permit or deny by who, what and where, deny winning, an unknown key refused at load. A technology of [xmip-core-identity](https://github.com/xmip-io/xmip-core-identity).
 
 ## Verification
 
